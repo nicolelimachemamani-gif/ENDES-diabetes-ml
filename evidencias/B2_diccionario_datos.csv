@@ -1,0 +1,27 @@
+variable,descripcion,tipo,unidad,valores_permitidos,codigo_faltante,origen_endes
+id_registro,Identificador único de la fila (año_hhid),texto,—,"año + ""_"" + hhid; único",no aplica (nunca falta),Construida
+hhid,Identificador del hogar sin espacios ni ceros a la izquierda,texto,—,cadena numérica,no aplica,HHID
+anio,Edición de la ENDES,entero,año,"2021, 2022, 2023, 2024, 2025",no aplica,Construida
+diabetes,Diagnóstico médico de diabetes o azúcar alta en la sangre (variable objetivo),binaria,—,1 = sí; 0 = no,"no aplica (las respuestas ""no sabe"" se excluyeron en la integración)",QS109
+edad,Edad en años cumplidos,entero,años,18 a 97,NA,QS23
+imc,Índice de masa corporal = peso / talla²,decimal,kg/m²,12 a 60 (fuera de rango -> NA),"NA (peso o talla con código 999,9 o IMC fuera de rango)","QS900, QS901"
+hipertension,Diagnóstico médico de hipertensión reportado,binaria,—,1 = sí; 0 = no,"NA (código 8 ""no sabe"" en la fuente)",QS102
+tabaco,Fumó cigarrillos en los últimos 12 meses,binaria,—,1 = sí; 0 = no,NA (código 8 o celda vacía en la fuente),QS200
+alcohol,Consumió bebidas alcohólicas en los últimos 12 meses,binaria,—,1 = sí; 0 = no,NA (código 8 o celda vacía en la fuente),QS206
+educacion,Nivel educativo más alto alcanzado,ordinal,—,0 sin educación; 1 primaria; 2 secundaria; 3 superior,NA,HV106
+riqueza,Quintil del índice de riqueza del hogar,ordinal,—,1 muy pobre; 2 pobre; 3 medio; 4 rico; 5 muy rico,NA,HV270
+area,Área de residencia,categórica,—,1 urbana; 2 rural,NA,HV025
+region_natural,Región natural,categórica,—,1 Lima Metropolitana; 2 resto de costa; 3 sierra; 4 selva,NA,SHREGION
+departamento,Departamento de residencia,categórica,—,"1 a 25 (código INEI; 7 = Callao, 15 = Lima, 21 = Puno)",NA,HV024
+altitud,Altitud del conglomerado,entero,m s. n. m.,0 a 5 000 aprox.,NA,HV040
+factor_ponderacion,Factor de ponderación del cuestionario de salud (dividido entre 1 000 000),decimal,—,> 0,NA,PESO15_AMAS
+conglomerado,Unidad primaria de muestreo,entero,—,código INEI,NA,HV021
+estrato,Estrato de muestreo,entero,—,código INEI,NA,HV022
+f_hipertension_nosabe,Marca: la fuente tenía código 8 en hipertensión,binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
+f_tabaco_nosabe,Marca: la fuente tenía código 8 en tabaco,binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
+f_alcohol_nosabe,Marca: la fuente tenía código 8 en alcohol,binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
+f_factor_faltante,Marca: factor de ponderación faltante,binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
+f_imc_faltante,Marca: IMC faltante,binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
+f_atipico_edad,"Marca: edad atípica por MAD (umbral 2,5); no se borra",binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
+f_atipico_imc,"Marca: IMC atípico por MAD (umbral 2,5); no se borra",binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
+f_atipico_altitud,"Marca: altitud atípica por MAD (umbral 2,5); no se borra",binaria (marca),—,1 = sí; 0 = no,no aplica,Construida (B5)
