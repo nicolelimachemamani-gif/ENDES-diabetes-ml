@@ -3,7 +3,8 @@ Uso: python src/hashes_crudos.py"""
 import hashlib, os, datetime
 lineas = [f'# SHA-256 de datos/crudos/ — generado {datetime.datetime.now().isoformat(timespec="seconds")}',
           '# formato: sha256  bytes  ruta']
-for raiz, _, archivos in os.walk('datos/crudos'):
+for raiz, dirs, archivos in os.walk('datos/crudos'):
+    dirs.sort()
     for a in sorted(archivos):
         r = os.path.join(raiz, a)
         h = hashlib.sha256()
