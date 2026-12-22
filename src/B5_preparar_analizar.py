@@ -167,7 +167,13 @@ sens['conclusion_cambia'] = sens.apply(lambda r: 'No' if (r['dif_vc'] > 0) == (p
 sens.to_csv(f'{RES}/B5_sensibilidad.csv', index=False)
 registrar('A3 Sensibilidad', 'Análisis principal repetido con 3 decisiones de depuración alternativas', detalle=
           '; '.join(f"{r['escenario'][:2]}: dif {r['dif_vc']:.4f}, p={r['p']:.3f}, cambia={r['conclusion_cambia']}" for _, r in sens.iterrows()))
-pd.DataFrame(BIT).to_csv(f'{PROC}/bitacora.csv', index=False)
+# Bitácora completa del dato crudo al resultado: primero la integración (src/A_integrar_crudos.py), luego esta etapa
+bit_int = pd.read_csv('datos/intermedios/bitacora_integracion.csv').assign(script='src/A_integrar_crudos.py')
+bit_b5 = pd.DataFrame(BIT).assign(script='src/B5_preparar_analizar.py')
+bit = pd.concat([bit_int, bit_b5], ignore_index=True)
+bit['n'] = range(1, len(bit) + 1)
+bit[['n', 'script', 'paso', 'descripcion', 'filas_antes', 'filas_despues', 'detalle', 'segundos']].to_csv(
+    f'{PROC}/bitacora.csv', index=False)
 print(pd.DataFrame(filas)[['estimando', 'estimacion', 'ic95_inf', 'ic95_sup', 'p']].round(4).to_string())
 print(sens[['escenario', 'n_mujeres', 'dif_vc', 'dif_vc_ic_inf', 'dif_vc_ic_sup', 'p', 'dif_prueba', 'conclusion_cambia']].round(4).to_string())
 print(sup)

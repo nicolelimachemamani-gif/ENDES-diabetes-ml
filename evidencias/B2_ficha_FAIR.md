@@ -9,7 +9,7 @@ Principios FAIR: datos localizables, accesibles, interoperables y reutilizables 
 | Versión | 1.0.0 (22 de noviembre de 2026). Las nuevas ediciones de la ENDES se añadirán como 1.1, 1.2, … |
 | Licencia | Base procesada: CC BY 4.0. Código: MIT. Microdatos originales: acceso público del INEI |
 | Formato abierto | CSV en UTF-8, separador coma, punto decimal, faltantes = `NA`; metadatos en JSON (estándar Frictionless Data Package) |
-| Procedencia | Microdatos de la ENDES 2021-2025 del INEI (módulos 1629, 1630 y 1640), portal https://proyectos.inei.gob.pe/microdatos/ . Procesamiento: `notebooks/1_Procesamiento_ENDES_2021_2025.ipynb` (integración) y `src/B5_preparar_analizar.py` (depuración tidy) |
+| Procedencia | Microdatos de la ENDES 2021-2025 del INEI (módulos 1629, 1630 y 1640), portal https://proyectos.inei.gob.pe/microdatos/ . Los zips originales están en `datos/crudos/`. Procesamiento: `src/A_integrar_crudos.py` (integración) y `src/B5_preparar_analizar.py` (depuración tidy) |
 | Contenido | 86 409 mujeres de 18 años a más × 26 columnas (18 variables + 8 marcas de anomalía); 3 542 casos (4,10 %) |
 | Metadatos | Diccionario de datos (`B2_diccionario_datos.csv`), bitácora de procesamiento, ficha del dataset (LEEME.pdf) |
 | Integridad | SHA-256 de los datos crudos en `B3_hashes_crudos.txt`; MD5 de cada archivo en `datapackage.json` |

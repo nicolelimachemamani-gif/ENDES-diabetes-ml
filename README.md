@@ -15,8 +15,10 @@ mujeres adultas del Perú, usando la Encuesta Demográfica y de Salud Familiar (
 ## Estructura
 
 ```
-datos/crudos/        base integrada de la ENDES (SOLO LECTURA; ver datos/crudos/LEEME.md)
+datos/crudos/        zips originales de la ENDES 2021-2025 del INEI, por año (SOLO LECTURA; ver datos/crudos/LEEME.md)
+datos/intermedios/   se genera: base integrada, bitácora y anomalías de la integración
 datos/procesados/    se genera: datos_procesados.csv y bitacora.csv
+src/A_integrar_crudos.py     de los zips del INEI a la base integrada (filtros, coma decimal, 999,9, unión de módulos)
 src/comun.py         partición 80/20 (semilla 42), conjuntos de variables y pipelines sin fuga de información
 src/B5_preparar_analizar.py  preparación tidy + análisis principal con IC y tamaño del efecto + sensibilidad
 src/modelado.py      modelado completo: hiperparámetros, desbalance, comparación, prueba, SHAP, base vs ampliado, umbrales
@@ -36,7 +38,7 @@ pip install -r requirements.txt
 bash run_all.sh                                          # o los tres comandos de run_all.sh, en orden
 ```
 
-`run_all.sh` regenera `datos/procesados/`, `resultados/` y `figuras/` desde `datos/crudos/`. Tarda unos 18
+`run_all.sh` regenera `datos/intermedios/`, `datos/procesados/`, `resultados/` y `figuras/` desde los zips de `datos/crudos/`. Tarda unos 18
 minutos en una computadora de 2 núcleos (la mayor parte es `src/modelado.py`). La semilla aleatoria es 42 en todo
 el proyecto, así que los resultados se repiten.
 
@@ -46,7 +48,7 @@ el proyecto, así que los resultados se repiten.
 bash run_all.sh
 ```
 
-Regenera, en este orden: datos procesados y bitácora (`src/B5_preparar_analizar.py`), resultados del modelado
+Regenera, en este orden: base integrada desde los zips del INEI (`src/A_integrar_crudos.py`), datos procesados y bitácora (`src/B5_preparar_analizar.py`), resultados del modelado
 (`src/modelado.py`) y las dos figuras (`src/B6_generar_figuras.py`). Las versiones de las librerías están fijadas en
 `requirements.txt` (Python 3.13). La ejecución limpia de referencia está en `evidencias/B4_ejecucion_limpia.md`.
 
