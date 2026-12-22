@@ -33,7 +33,7 @@ ax.set_xlim(0, 0.26); ax.xaxis.set_major_formatter(COMA)
 ax.set_xlabel('PR-AUC en el conjunto de prueba (adimensional, 0 a 1)')
 ax.set_title('Los cinco modelos tienen un PR-AUC parecido y unas 4 veces la prevalencia;\nsus intervalos de confianza se superponen', loc='left', fontsize=9.5)
 ax.legend(fontsize=7, frameon=False, loc='upper center', bbox_to_anchor=(0.45, -0.17), ncol=3)
-fig.text(0, -0.1, 'Fuente: resultados/D_prueba.csv y resultados/y_test.npy (src/modelado.py, etapa D) · Script: src/B6_generar_figuras.py · '
+fig.text(0, -0.15, 'Fuente: resultados/D_prueba.csv y resultados/y_test.npy (src/modelado.py, etapa D) · Script: src/B6_generar_figuras.py · '
          'Datos: ENDES 2021-2025 (INEI), n = 17 282 mujeres de prueba, 708 casos', fontsize=6.5, color='0.35')
 plt.savefig('figuras/B6_fig1.png'); plt.close()
 
@@ -50,7 +50,7 @@ for a, var, unidad, bins in [(ax[0], 'edad', 'Edad (años)', np.arange(18, 99, 3
 ax[0].set_title('a) Edad', loc='left', fontsize=9); ax[1].set_title('b) IMC', loc='left', fontsize=9)
 fig.suptitle('Las mujeres que reportan diabetes son mayores y tienen algo más de IMC, pero las distribuciones se superponen',
              x=0.01, ha='left', fontsize=9.5)
-fig.text(0, -0.1, 'Fuente: datos/procesados/datos_procesados.csv (src/B5_preparar_analizar.py ← datos/crudos/base_2021_2025.csv) · '
+fig.text(0, 0.0, 'Fuente: datos/procesados/datos_procesados.csv (src/B5_preparar_analizar.py ← datos/crudos/base_2021_2025.csv) · '
          'Script: src/B6_generar_figuras.py · Líneas discontinuas: medianas', fontsize=6.5, color='0.35')
 plt.tight_layout(); plt.savefig('figuras/B6_fig2.png'); plt.close()
 print('Figuras guardadas en figuras/B6_fig1.png y figuras/B6_fig2.png')
