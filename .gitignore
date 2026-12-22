@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+datos/procesados/
+resultados/
+figuras/
+catboost_info/
+*.log
