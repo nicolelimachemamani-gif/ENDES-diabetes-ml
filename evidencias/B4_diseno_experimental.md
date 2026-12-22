@@ -43,7 +43,7 @@ Los umbrales de 0,02 se fijaron en el proyecto de tesis, antes de ver los result
 | De constructo | La diabetes reportada no es la diabetes real (falta la no diagnosticada) | Declarada; los resultados se interpretan como riesgo de diabetes reportada |
 | De constructo | La exactitud engaña con 4,1 % de casos | Se usa PR-AUC como métrica principal, más ROC-AUC y Brier |
 | De conclusión | Pliegues de VC no independientes (inflan los falsos positivos de la prueba t) | Prueba t corregida de Nadeau y Bengio (2003) |
-| De conclusión | Comparaciones múltiples (4 modelos frente a la RL) | Con corrección de Bonferroni (α = 0,05/4 = 0,0125) las cuatro diferencias siguen siendo significativas (p ≤ 0,003) |
+| De conclusión | Comparaciones múltiples (4 modelos frente a la RL) | Con corrección de Bonferroni (α = 0,05/4 = 0,0125) las cuatro diferencias siguen siendo significativas (p entre 0,0002 y 0,0034; ver B4_resultados_brutos.csv) |
 | De conclusión | Poca potencia en la prueba (708 casos) para diferencias pequeñas | Se informan los IC; la diferencia en prueba no es significativa y así se reporta |
 
 Referencias: Kapoor, S., y Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based

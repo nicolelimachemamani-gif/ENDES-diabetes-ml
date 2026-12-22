@@ -1,0 +1,9 @@
+n,paso,descripcion,filas_antes,filas_despues,detalle,segundos
+1,P0 Lectura,Lectura de datos/crudos/base_2021_2025.csv (solo lectura),,86409.0,SHA-256 f566d843a49cb20a…,0.1
+2,P1 Códigos 8,"Código 8 (""no sabe"") -> NA y marca f_*_nosabe; binarias 1/2 -> 1/0",86409.0,86409.0,"HIPERTENSION: 66, TABACO: 13, ALCOHOL: 26",0.1
+3,P2 Factor e IMC,Factor de ponderación / 1 000 000; marca de IMC faltante,86409.0,86409.0,factor NA: 259; IMC NA: 1051,0.1
+4,P3 Atípicos,"Atípicos por MAD (umbral 2,5) marcados en f_atipico_*; ninguna fila borrada",86409.0,86409.0,"EDAD: 5614, IMC: 2088, ALTITUD: 26858",0.1
+5,P4 Tidy,"Una fila por mujer, una columna por variable; escrito en datos/procesados/datos_procesados.csv",86409.0,86409.0,26 columnas; duplicados: 0; diabetes: 3542 (4.10%),0.8
+6,A1 Principal,XGBoost vs RL: VC 5x2 con t corregida y prueba con bootstrap,,,"dif VC 0.0235 [0.0117; 0.0354], p=0.0015",20.5
+7,A2 OR,"Regresión logística (statsmodels) con OR e IC 95 % por variable; supuestos: EPV, VIF y Box-Tidwell",,,"EPV=236; VIF máx=10.33; Box-Tidwell p edad=6.43e-86, IMC=0.884",22.6
+8,A3 Sensibilidad,Análisis principal repetido con 3 decisiones de depuración alternativas,,,"S0: dif 0.0235, p=0.001, cambia=No; S1: dif 0.0209, p=0.010, cambia=No; S2: dif 0.0194, p=0.000, cambia=Sí; S3: dif 0.0233, p=0.002, cambia=No",74.5

@@ -36,9 +36,25 @@ pip install -r requirements.txt
 bash run_all.sh                                          # o los tres comandos de run_all.sh, en orden
 ```
 
-`run_all.sh` regenera `datos/procesados/`, `resultados/` y `figuras/` desde `datos/crudos/`. Tarda unos 20 a 25
+`run_all.sh` regenera `datos/procesados/`, `resultados/` y `figuras/` desde `datos/crudos/`. Tarda unos 18
 minutos en una computadora de 2 núcleos (la mayor parte es `src/modelado.py`). La semilla aleatoria es 42 en todo
 el proyecto, así que los resultados se repiten.
+
+## Comando único
+
+```bash
+bash run_all.sh
+```
+
+Regenera, en este orden: datos procesados y bitácora (`src/B5_preparar_analizar.py`), resultados del modelado
+(`src/modelado.py`) y las dos figuras (`src/B6_generar_figuras.py`). Las versiones de las librerías están fijadas en
+`requirements.txt` (Python 3.13). La ejecución limpia de referencia está en `evidencias/B4_ejecucion_limpia.md`.
+
+## Resultado principal
+
+En validación cruzada 5 × 2, XGBoost supera a la regresión logística en 0,024 de PR-AUC (IC 95 %: 0,012 a 0,035).
+En el conjunto de prueba la diferencia es 0,006 (IC 95 %: −0,009 a 0,022). Detalle en `evidencias/B4_resultados_brutos.csv`
+y `evidencias/B5_resultados.csv`.
 
 ## Licencia
 

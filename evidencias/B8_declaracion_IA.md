@@ -11,6 +11,7 @@
 | Integración y limpieza de datos | Escribió el código de los notebooks y de `src/B5_preparar_analizar.py` | Descargó los datos del INEI, ejecutó los notebooks en Google Colab y revisó las salidas |
 | Modelado y análisis | Escribió el código de modelado, de las pruebas estadísticas y del análisis de sensibilidad | Definió las preguntas, las hipótesis y los criterios de aceptación (proyecto de tesis aprobado) y revisó los resultados |
 | Figuras | Escribió los scripts de las figuras | Revisó que cada figura corresponda a los datos |
+| Ejecución limpia y archivos de evidencia | Clonó el repositorio en un entorno nuevo, ejecutó `run_all.sh`, corrigió las leyendas de las figuras y armó los archivos B1 a B9 | Debe repetir la ejecución en su computadora y revisar cada archivo antes de entregarlo |
 | Redacción | Propuso borradores del estado del arte, la discusión, las conclusiones, el resumen, los métodos y estas fichas | Revisó, corrigió y aprobó los textos |
 
 ## Lo que la IA no hizo
