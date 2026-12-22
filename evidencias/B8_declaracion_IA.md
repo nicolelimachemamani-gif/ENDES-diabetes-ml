@@ -8,7 +8,7 @@
 | Tarea | Qué hizo la IA | Qué hizo la estudiante |
 |---|---|---|
 | Búsqueda y verificación de literatura | Buscó artículos, comprobó en la web que los DOI existen y que respaldan las cifras citadas, y propuso la matriz de antecedentes | Revisó las fuentes, eligió las que usa y verificó tres en vivo en el navegador (captura B1_verificacion.png) |
-| Integración y limpieza de datos | Escribió el código de los notebooks y de `src/B5_preparar_analizar.py` | Descargó los datos del INEI, ejecutó los notebooks en Google Colab y revisó las salidas |
+| Integración y limpieza de datos | Escribió el código de los notebooks, de `src/A_integrar_crudos.py` y de `src/B5_preparar_analizar.py`; comprobó que los zips coinciden en tamaño con los publicados por el INEI | Descargó los zips del INEI, ejecutó los notebooks en Google Colab y revisó las salidas |
 | Modelado y análisis | Escribió el código de modelado, de las pruebas estadísticas y del análisis de sensibilidad | Definió las preguntas, las hipótesis y los criterios de aceptación (proyecto de tesis aprobado) y revisó los resultados |
 | Figuras | Escribió los scripts de las figuras | Revisó que cada figura corresponda a los datos |
 | Ejecución limpia y archivos de evidencia | Clonó el repositorio en un entorno nuevo, ejecutó `run_all.sh`, corrigió las leyendas de las figuras y armó los archivos B1 a B9 | Debe repetir la ejecución en su computadora y revisar cada archivo antes de entregarlo |
@@ -23,6 +23,6 @@
 ## Responsabilidad
 
 La estudiante es responsable del contenido final, de haber revisado el código y los textos generados con ayuda de la
-IA y de poder explicarlos. Las cifras se pueden regenerar con `bash run_all.sh` desde `datos/crudos/`.
+IA y de poder explicarlos. Las cifras se pueden regenerar con `bash run_all.sh` desde los zips del INEI en `datos/crudos/`.
 
 PENDIENTE: la estudiante debe revisar esta declaración y ajustarla para que describa exactamente cómo usó la IA.

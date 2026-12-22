@@ -1,5 +1,6 @@
 """Bloque 5 — Preparación y análisis.
-Lee SOLO de datos/crudos/ (no lo modifica), ordena el dataset en formato tidy, marca las anomalías con
+Lee la base integrada que genera src/A_integrar_crudos.py a partir de los zips del INEI en datos/crudos/
+(datos/intermedios/base_2021_2025.csv; no la modifica), ordena el dataset en formato tidy, marca las anomalías con
 columnas f_* (sin borrar filas), escribe en datos/procesados/ con su bitácora y luego:
   1) Análisis principal (OE2/H2): diferencia de PR-AUC entre XGBoost y regresión logística
      (validación cruzada 5x2 con prueba t corregida de Nadeau y Bengio + conjunto de prueba con bootstrap).
@@ -17,7 +18,7 @@ from sklearn.metrics import average_precision_score
 from sklearn.base import clone
 warnings.filterwarnings('ignore')
 
-CRUDO = 'datos/crudos/base_2021_2025.csv'
+CRUDO = 'datos/intermedios/base_2021_2025.csv'   # generado por src/A_integrar_crudos.py
 PROC = 'datos/procesados'; RES = 'resultados'
 os.makedirs(PROC, exist_ok=True); os.makedirs(RES, exist_ok=True)
 t0 = time.time()
@@ -30,13 +31,13 @@ def registrar(paso, desc, antes=None, despues=None, detalle=''):
 # ============================================================ 1. PREPARACIÓN
 # Decisiones de depuración declaradas ANTES de ver los resultados (vienen del proyecto de tesis):
 #  - "no sabe" (código 8) en hipertensión, tabaco y alcohol -> NA (se imputa dentro de la validación cruzada)
-#  - IMC fuera de 12-60 kg/m² y peso/talla 999,9 -> NA (aplicado en la integración, Parte A del notebook 1)
+#  - IMC fuera de 12-60 kg/m² y peso/talla 999,9 -> NA (aplicado en la integración, src/A_integrar_crudos.py)
 #  - Atípicos (MAD, umbral 2,5) en edad, IMC y altitud -> se MARCAN, no se borran
 #  - No se excluye ninguna mujer en esta etapa: las exclusiones del proyecto (hombres, menores de 18,
-#    "no sabe" en diabetes) se hicieron en la integración y están en la bitácora del notebook 1.
+#    "no sabe" en diabetes) se hicieron en la integración y están en datos/intermedios/bitacora_integracion.csv.
 sha = hashlib.sha256(open(CRUDO, 'rb').read()).hexdigest()
 crudo = pd.read_csv(CRUDO, dtype={'HHID': str})
-registrar('P0 Lectura', f'Lectura de {CRUDO} (solo lectura)', None, len(crudo), f'SHA-256 {sha[:16]}…')
+registrar('P0 Lectura', f'Lectura de {CRUDO} (base integrada por src/A_integrar_crudos.py)', None, len(crudo), f'SHA-256 {sha[:16]}…')
 df = crudo.copy(); n = len(df)
 
 for v in ['HIPERTENSION', 'TABACO', 'ALCOHOL']:
@@ -166,7 +167,13 @@ sens['conclusion_cambia'] = sens.apply(lambda r: 'No' if (r['dif_vc'] > 0) == (p
 sens.to_csv(f'{RES}/B5_sensibilidad.csv', index=False)
 registrar('A3 Sensibilidad', 'Análisis principal repetido con 3 decisiones de depuración alternativas', detalle=
           '; '.join(f"{r['escenario'][:2]}: dif {r['dif_vc']:.4f}, p={r['p']:.3f}, cambia={r['conclusion_cambia']}" for _, r in sens.iterrows()))
-pd.DataFrame(BIT).to_csv(f'{PROC}/bitacora.csv', index=False)
+# Bitácora completa del dato crudo al resultado: primero la integración (src/A_integrar_crudos.py), luego esta etapa
+bit_int = pd.read_csv('datos/intermedios/bitacora_integracion.csv').assign(script='src/A_integrar_crudos.py')
+bit_b5 = pd.DataFrame(BIT).assign(script='src/B5_preparar_analizar.py')
+bit = pd.concat([bit_int, bit_b5], ignore_index=True)
+bit['n'] = range(1, len(bit) + 1)
+bit[['n', 'script', 'paso', 'descripcion', 'filas_antes', 'filas_despues', 'detalle', 'segundos']].to_csv(
+    f'{PROC}/bitacora.csv', index=False)
 print(pd.DataFrame(filas)[['estimando', 'estimacion', 'ic95_inf', 'ic95_sup', 'p']].round(4).to_string())
 print(sens[['escenario', 'n_mujeres', 'dif_vc', 'dif_vc_ic_inf', 'dif_vc_ic_sup', 'p', 'dif_prueba', 'conclusion_cambia']].round(4).to_string())
 print(sup)

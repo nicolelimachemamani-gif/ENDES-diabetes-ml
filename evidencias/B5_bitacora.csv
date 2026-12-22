@@ -1,9 +1,41 @@
-n,paso,descripcion,filas_antes,filas_despues,detalle,segundos
-1,P0 Lectura,Lectura de datos/crudos/base_2021_2025.csv (solo lectura),,86409.0,SHA-256 f566d843a49cb20a…,0.1
-2,P1 Códigos 8,"Código 8 (""no sabe"") -> NA y marca f_*_nosabe; binarias 1/2 -> 1/0",86409.0,86409.0,"HIPERTENSION: 66, TABACO: 13, ALCOHOL: 26",0.1
-3,P2 Factor e IMC,Factor de ponderación / 1 000 000; marca de IMC faltante,86409.0,86409.0,factor NA: 259; IMC NA: 1051,0.1
-4,P3 Atípicos,"Atípicos por MAD (umbral 2,5) marcados en f_atipico_*; ninguna fila borrada",86409.0,86409.0,"EDAD: 5614, IMC: 2088, ALTITUD: 26858",0.1
-5,P4 Tidy,"Una fila por mujer, una columna por variable; escrito en datos/procesados/datos_procesados.csv",86409.0,86409.0,26 columnas; duplicados: 0; diabetes: 3542 (4.10%),0.8
-6,A1 Principal,XGBoost vs RL: VC 5x2 con t corregida y prueba con bootstrap,,,"dif VC 0.0235 [0.0117; 0.0354], p=0.0015",20.5
-7,A2 OR,"Regresión logística (statsmodels) con OR e IC 95 % por variable; supuestos: EPV, VIF y Box-Tidwell",,,"EPV=236; VIF máx=10.33; Box-Tidwell p edad=6.43e-86, IMC=0.884",22.6
-8,A3 Sensibilidad,Análisis principal repetido con 3 decisiones de depuración alternativas,,,"S0: dif 0.0235, p=0.001, cambia=No; S1: dif 0.0209, p=0.010, cambia=No; S2: dif 0.0194, p=0.000, cambia=Sí; S3: dif 0.0233, p=0.002, cambia=No",74.5
+n,script,paso,descripcion,filas_antes,filas_despues,detalle,segundos
+1,src/A_integrar_crudos.py,A0 Crudos,2021: 3 zips del INEI (solo lectura),,,2021-Modulo1629.zip 476660ceb571; 2021-Modulo1640.zip ed0ce1ff2790; 760-Modulo1630.zip 3629f217fbe0,0.0
+2,src/A_integrar_crudos.py,A1 Lectura,2021: lectura de módulos como texto,,,"CSALUD01.csv, RECH0.csv, RECH23.csv, RECH1.csv",3.4
+3,src/A_integrar_crudos.py,A3 Filtro,2021: mujeres de 18 años a más (criterio de inclusión),34115.0,17481.0,,3.4
+4,src/A_integrar_crudos.py,A4 Objetivo,"2021: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17481.0,17459.0,,3.4
+5,src/A_integrar_crudos.py,A5 IMC,"2021: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 254,3.4
+6,src/A_integrar_crudos.py,A6 Unión,"2021: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17459.0,17459.0,sin duplicados ni registros sin emparejar,3.6
+7,src/A_integrar_crudos.py,A0 Crudos,2022: 3 zips del INEI (solo lectura),,,2022-Modulo1629.zip ad4442a0a272; 2022-Modulo1630.zip 35c2fe920c74; 2022-Modulo1640.zip 6b9a7364aa7f,3.6
+8,src/A_integrar_crudos.py,A1 Lectura,2022: lectura de módulos como texto,,,"CSALUD01.csv, RECH0.csv, RECH23.csv, RECH1.csv",7.0
+9,src/A_integrar_crudos.py,A2 Coma decimal,2022: 89127 valores con coma decimal convertidos a punto,,,,7.0
+10,src/A_integrar_crudos.py,A3 Filtro,2022: mujeres de 18 años a más (criterio de inclusión),34301.0,17300.0,,7.0
+11,src/A_integrar_crudos.py,A4 Objetivo,"2022: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17300.0,17284.0,,7.0
+12,src/A_integrar_crudos.py,A5 IMC,"2022: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 159,7.0
+13,src/A_integrar_crudos.py,A6 Unión,"2022: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17284.0,17284.0,sin duplicados ni registros sin emparejar,7.1
+14,src/A_integrar_crudos.py,A0 Crudos,2023: 3 zips del INEI (solo lectura),,,2023-Modulo1629.zip d3e20abc0576; 2023-Modulo1640.zip 6dc829a989bb; 910-Modulo1630.zip 73e906a8b5d8,7.2
+15,src/A_integrar_crudos.py,A1 Lectura,2023: lectura de módulos como texto,,,"CSALUD01_2023.csv, RECH0_2023.csv, RECH23_2023.csv, RECH1_2023.csv",10.4
+16,src/A_integrar_crudos.py,A3 Filtro,2023: mujeres de 18 años a más (criterio de inclusión),34536.0,17488.0,,10.5
+17,src/A_integrar_crudos.py,A4 Objetivo,"2023: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17488.0,17458.0,,10.5
+18,src/A_integrar_crudos.py,A5 IMC,"2023: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 169,10.5
+19,src/A_integrar_crudos.py,A6 Unión,"2023: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17458.0,17458.0,sin duplicados ni registros sin emparejar,10.6
+20,src/A_integrar_crudos.py,A0 Crudos,2024: 3 zips del INEI (solo lectura),,,2024-Modulo1629.zip a1cdbb77e543; 2024-Modulo1640.zip cccf3cdb6dd1; 968-Modulo1630.zip 6ffe7b0a2ecd,10.6
+21,src/A_integrar_crudos.py,A1 Lectura,2024: lectura de módulos como texto,,,"CSALUD01_2024.csv, RECH0_2024.csv, RECH23_2024.csv, RECH1_2024.csv",14.4
+22,src/A_integrar_crudos.py,A3 Filtro,2024: mujeres de 18 años a más (criterio de inclusión),34018.0,17235.0,,14.4
+23,src/A_integrar_crudos.py,A4 Objetivo,"2024: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17235.0,17218.0,,14.4
+24,src/A_integrar_crudos.py,A5 IMC,"2024: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 197,14.4
+25,src/A_integrar_crudos.py,A6 Unión,"2024: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17218.0,17218.0,sin duplicados ni registros sin emparejar,14.5
+26,src/A_integrar_crudos.py,A0 Crudos,2025: 3 zips del INEI (solo lectura),,,1038-Modulo1630.zip 23679820c8a1; 2025-Modulo1629.zip a2ccb43f83e5; 2025-Modulo1640.zip c62cc20cfa1e,14.5
+27,src/A_integrar_crudos.py,A1 Lectura,2025: lectura de módulos como texto,,,"CSALUD01_2025.csv, RECH0_2025.csv, RECH23_2025.csv, RECH1_2025.csv",17.6
+28,src/A_integrar_crudos.py,A3 Filtro,2025: mujeres de 18 años a más (criterio de inclusión),33569.0,17002.0,,17.7
+29,src/A_integrar_crudos.py,A4 Objetivo,"2025: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17002.0,16990.0,,17.7
+30,src/A_integrar_crudos.py,A5 IMC,"2025: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 272,17.7
+31,src/A_integrar_crudos.py,A6 Unión,"2025: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",16990.0,16990.0,sin duplicados ni registros sin emparejar,17.8
+32,src/A_integrar_crudos.py,A7 Integración,Unión de las cinco ediciones y selección de 17 columnas,,86409.0,datos/intermedios/base_2021_2025.csv; SHA-256 1ae52ef86d073e58; diabetes: 3542,18.3
+33,src/B5_preparar_analizar.py,P0 Lectura,Lectura de datos/intermedios/base_2021_2025.csv (base integrada por src/A_integrar_crudos.py),,86409.0,SHA-256 1ae52ef86d073e58…,0.0
+34,src/B5_preparar_analizar.py,P1 Códigos 8,"Código 8 (""no sabe"") -> NA y marca f_*_nosabe; binarias 1/2 -> 1/0",86409.0,86409.0,"HIPERTENSION: 66, TABACO: 13, ALCOHOL: 26",0.1
+35,src/B5_preparar_analizar.py,P2 Factor e IMC,Factor de ponderación / 1 000 000; marca de IMC faltante,86409.0,86409.0,factor NA: 259; IMC NA: 1051,0.1
+36,src/B5_preparar_analizar.py,P3 Atípicos,"Atípicos por MAD (umbral 2,5) marcados en f_atipico_*; ninguna fila borrada",86409.0,86409.0,"EDAD: 5614, IMC: 2088, ALTITUD: 26858",0.1
+37,src/B5_preparar_analizar.py,P4 Tidy,"Una fila por mujer, una columna por variable; escrito en datos/procesados/datos_procesados.csv",86409.0,86409.0,26 columnas; duplicados: 0; diabetes: 3542 (4.10%),0.5
+38,src/B5_preparar_analizar.py,A1 Principal,XGBoost vs RL: VC 5x2 con t corregida y prueba con bootstrap,,,"dif VC 0.0235 [0.0117; 0.0354], p=0.0015",16.7
+39,src/B5_preparar_analizar.py,A2 OR,"Regresión logística (statsmodels) con OR e IC 95 % por variable; supuestos: EPV, VIF y Box-Tidwell",,,"EPV=236; VIF máx=10.33; Box-Tidwell p edad=6.43e-86, IMC=0.884",18.9
+40,src/B5_preparar_analizar.py,A3 Sensibilidad,Análisis principal repetido con 3 decisiones de depuración alternativas,,,"S0: dif 0.0235, p=0.001, cambia=No; S1: dif 0.0209, p=0.010, cambia=No; S2: dif 0.0194, p=0.000, cambia=Sí; S3: dif 0.0233, p=0.002, cambia=No",63.3

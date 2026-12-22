@@ -38,7 +38,7 @@ pip install -r requirements.txt
 bash run_all.sh                                          # o los tres comandos de run_all.sh, en orden
 ```
 
-`run_all.sh` regenera `datos/intermedios/`, `datos/procesados/`, `resultados/` y `figuras/` desde los zips de `datos/crudos/`. Tarda unos 18
+`run_all.sh` regenera `datos/intermedios/`, `datos/procesados/`, `resultados/` y `figuras/` desde los zips de `datos/crudos/`. Tarda unos 15
 minutos en una computadora de 2 núcleos (la mayor parte es `src/modelado.py`). La semilla aleatoria es 42 en todo
 el proyecto, así que los resultados se repiten.
 
