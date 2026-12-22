@@ -1,11 +1,25 @@
 # datos/crudos — SOLO LECTURA
 
-`base_2021_2025.csv` es la base integrada de las ediciones 2021 a 2025 de la ENDES (INEI): las mujeres de 18 años
-a más del cuestionario de salud (CSALUD01) unidas con el hogar (RECH0, RECH1) y la vivienda (RECH23).
-Se obtuvo con la Parte A de `notebooks/1_Procesamiento_ENDES_2021_2025.ipynb` a partir de los zips originales
-del portal de microdatos del INEI (módulos 1629, 1630 y 1640 de cada año).
+Aquí están los archivos tal como se descargaron del portal de microdatos del INEI
+(https://proyectos.inei.gob.pe/microdatos/ → ENDES → año → periodo "Unico" → formato CSV), sin abrir ni modificar.
+Se usan tres módulos por año:
 
-Los zips originales del INEI no se incluyen en el repositorio por su tamaño; se descargan de
-https://proyectos.inei.gob.pe/microdatos/ y, si se colocan en `datos_crudos/<año>/`, el notebook 1 regenera este archivo.
+| Módulo | Contenido | Tablas que se usan |
+|---|---|---|
+| 1629 | Características del hogar | RECH0 (departamento, área, altitud, conglomerado, estrato), RECH1 (educación) |
+| 1630 | Características de la vivienda | RECH23 (región natural, quintil de riqueza) |
+| 1640 | Encuesta de salud | CSALUD01 (sexo, edad, diabetes, hipertensión, tabaco, alcohol, peso, talla, factor) |
 
-Este archivo no se edita. Su SHA-256 está en `evidencias/B3_hashes_crudos.txt`.
+| Carpeta | Código de la encuesta en el INEI |
+|---|---|
+| 2021/ | 760 |
+| 2022/ | 786 |
+| 2023/ | 910 |
+| 2024/ | 968 |
+| 2025/ | 1038 |
+
+Algunos zips se guardaron con el año en el nombre (por ejemplo `2021-Modulo1629.zip` en lugar de `760-Modulo1629.zip`).
+Solo cambia el nombre: el tamaño en bytes es idéntico al del archivo publicado por el INEI.
+
+Nada de esta carpeta se edita. `src/A_integrar_crudos.py` copia los zips a `datos/intermedios/_trabajo/` y trabaja sobre
+la copia. El SHA-256 de cada zip está en `evidencias/B3_hashes_crudos.txt`.

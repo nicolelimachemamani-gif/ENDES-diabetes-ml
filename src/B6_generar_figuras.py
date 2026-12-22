@@ -50,7 +50,7 @@ for a, var, unidad, bins in [(ax[0], 'edad', 'Edad (años)', np.arange(18, 99, 3
 ax[0].set_title('a) Edad', loc='left', fontsize=9); ax[1].set_title('b) IMC', loc='left', fontsize=9)
 fig.suptitle('Las mujeres que reportan diabetes son mayores y tienen algo más de IMC, pero las distribuciones se superponen',
              x=0.01, ha='left', fontsize=9.5)
-fig.text(0, 0.0, 'Fuente: datos/procesados/datos_procesados.csv (src/B5_preparar_analizar.py ← datos/crudos/base_2021_2025.csv) · '
+fig.text(0, 0.0, 'Fuente: datos/procesados/datos_procesados.csv (src/B5_preparar_analizar.py ← src/A_integrar_crudos.py ← zips ENDES del INEI en datos/crudos/) · '
          'Script: src/B6_generar_figuras.py · Líneas discontinuas: medianas', fontsize=6.5, color='0.35')
 plt.tight_layout(); plt.savefig('figuras/B6_fig2.png'); plt.close()
 print('Figuras guardadas en figuras/B6_fig1.png y figuras/B6_fig2.png')

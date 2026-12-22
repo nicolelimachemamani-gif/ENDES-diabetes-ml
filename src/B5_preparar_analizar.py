@@ -1,5 +1,6 @@
 """Bloque 5 — Preparación y análisis.
-Lee SOLO de datos/crudos/ (no lo modifica), ordena el dataset en formato tidy, marca las anomalías con
+Lee la base integrada que genera src/A_integrar_crudos.py a partir de los zips del INEI en datos/crudos/
+(datos/intermedios/base_2021_2025.csv; no la modifica), ordena el dataset en formato tidy, marca las anomalías con
 columnas f_* (sin borrar filas), escribe en datos/procesados/ con su bitácora y luego:
   1) Análisis principal (OE2/H2): diferencia de PR-AUC entre XGBoost y regresión logística
      (validación cruzada 5x2 con prueba t corregida de Nadeau y Bengio + conjunto de prueba con bootstrap).
@@ -17,7 +18,7 @@ from sklearn.metrics import average_precision_score
 from sklearn.base import clone
 warnings.filterwarnings('ignore')
 
-CRUDO = 'datos/crudos/base_2021_2025.csv'
+CRUDO = 'datos/intermedios/base_2021_2025.csv'   # generado por src/A_integrar_crudos.py
 PROC = 'datos/procesados'; RES = 'resultados'
 os.makedirs(PROC, exist_ok=True); os.makedirs(RES, exist_ok=True)
 t0 = time.time()
@@ -30,13 +31,13 @@ def registrar(paso, desc, antes=None, despues=None, detalle=''):
 # ============================================================ 1. PREPARACIÓN
 # Decisiones de depuración declaradas ANTES de ver los resultados (vienen del proyecto de tesis):
 #  - "no sabe" (código 8) en hipertensión, tabaco y alcohol -> NA (se imputa dentro de la validación cruzada)
-#  - IMC fuera de 12-60 kg/m² y peso/talla 999,9 -> NA (aplicado en la integración, Parte A del notebook 1)
+#  - IMC fuera de 12-60 kg/m² y peso/talla 999,9 -> NA (aplicado en la integración, src/A_integrar_crudos.py)
 #  - Atípicos (MAD, umbral 2,5) en edad, IMC y altitud -> se MARCAN, no se borran
 #  - No se excluye ninguna mujer en esta etapa: las exclusiones del proyecto (hombres, menores de 18,
-#    "no sabe" en diabetes) se hicieron en la integración y están en la bitácora del notebook 1.
+#    "no sabe" en diabetes) se hicieron en la integración y están en datos/intermedios/bitacora_integracion.csv.
 sha = hashlib.sha256(open(CRUDO, 'rb').read()).hexdigest()
 crudo = pd.read_csv(CRUDO, dtype={'HHID': str})
-registrar('P0 Lectura', f'Lectura de {CRUDO} (solo lectura)', None, len(crudo), f'SHA-256 {sha[:16]}…')
+registrar('P0 Lectura', f'Lectura de {CRUDO} (base integrada por src/A_integrar_crudos.py)', None, len(crudo), f'SHA-256 {sha[:16]}…')
 df = crudo.copy(); n = len(df)
 
 for v in ['HIPERTENSION', 'TABACO', 'ALCOHOL']:
