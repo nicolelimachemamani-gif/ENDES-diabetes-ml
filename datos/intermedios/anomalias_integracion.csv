@@ -1,0 +1,30 @@
+anio,variable,tipo,n_registros,diagnostico,accion,justificacion
+2021,Cuestionario de salud,Faltante,1891,Entrevista de salud no completada (variables principales vacías),Exclusión justificada,No permite construir la variable objetivo; criterio de exclusión del proyecto
+2021,QS109 diabetes,Faltante (no sabe),22,"Respuesta ""no sabe"" (código 8) en la pregunta de diabetes",Exclusión justificada,No permite asignar la clase 0 o 1
+2021,QS900 peso,Faltante codificado,248,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2021,QS901 talla,Faltante codificado,252,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2021,IMC,Error de medición probable,1,IMC fuera del rango plausible 12-60 kg/m²,Recodificado a NA,Valor biológicamente improbable; se conserva la mujer y se imputa luego
+2022,"Peso, talla y factor",Error de formato,89127,Separador decimal con coma en esta edición,Corrección,Se reemplaza la coma por punto antes de convertir a número; sin esto los valores se pierden
+2022,Cuestionario de salud,Faltante,2234,Entrevista de salud no completada (variables principales vacías),Exclusión justificada,No permite construir la variable objetivo; criterio de exclusión del proyecto
+2022,QS109 diabetes,Faltante (no sabe),16,"Respuesta ""no sabe"" (código 8) en la pregunta de diabetes",Exclusión justificada,No permite asignar la clase 0 o 1
+2022,QS900 peso,Faltante codificado,154,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2022,QS901 talla,Faltante codificado,157,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2022,IMC,Error de medición probable,2,IMC fuera del rango plausible 12-60 kg/m²,Recodificado a NA,Valor biológicamente improbable; se conserva la mujer y se imputa luego
+2023,Nombres de archivo,Error de formato,0,"El nombre del archivo cambia según la edición (p. ej., RECH0_2023.csv)",Corrección,Búsqueda por patrón que acepta ambos nombres
+2023,Cuestionario de salud,Faltante,2405,Entrevista de salud no completada (variables principales vacías),Exclusión justificada,No permite construir la variable objetivo; criterio de exclusión del proyecto
+2023,QS109 diabetes,Faltante (no sabe),30,"Respuesta ""no sabe"" (código 8) en la pregunta de diabetes",Exclusión justificada,No permite asignar la clase 0 o 1
+2023,QS900 peso,Faltante codificado,163,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2023,QS901 talla,Faltante codificado,163,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2023,IMC,Error de medición probable,4,IMC fuera del rango plausible 12-60 kg/m²,Recodificado a NA,Valor biológicamente improbable; se conserva la mujer y se imputa luego
+2024,Nombres de archivo,Error de formato,0,"El nombre del archivo cambia según la edición (p. ej., RECH0_2023.csv)",Corrección,Búsqueda por patrón que acepta ambos nombres
+2024,Cuestionario de salud,Faltante,2531,Entrevista de salud no completada (variables principales vacías),Exclusión justificada,No permite construir la variable objetivo; criterio de exclusión del proyecto
+2024,QS109 diabetes,Faltante (no sabe),15,"Respuesta ""no sabe"" (código 8) en la pregunta de diabetes",Exclusión justificada,No permite asignar la clase 0 o 1
+2024,QS900 peso,Faltante codificado,181,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2024,QS901 talla,Faltante codificado,181,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2024,IMC,Error de medición probable,0,IMC fuera del rango plausible 12-60 kg/m²,Recodificado a NA,Valor biológicamente improbable; se conserva la mujer y se imputa luego
+2025,Nombres de archivo,Error de formato,0,"El nombre del archivo cambia según la edición (p. ej., RECH0_2023.csv)",Corrección,Búsqueda por patrón que acepta ambos nombres
+2025,Cuestionario de salud,Faltante,3134,Entrevista de salud no completada (variables principales vacías),Exclusión justificada,No permite construir la variable objetivo; criterio de exclusión del proyecto
+2025,QS109 diabetes,Faltante (no sabe),11,"Respuesta ""no sabe"" (código 8) en la pregunta de diabetes",Exclusión justificada,No permite asignar la clase 0 o 1
+2025,QS900 peso,Faltante codificado,247,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2025,QS901 talla,Faltante codificado,252,"Código 999,9: medición no realizada",Recodificado a NA,No es un valor real; conservar el registro y tratar como faltante
+2025,IMC,Error de medición probable,3,IMC fuera del rango plausible 12-60 kg/m²,Recodificado a NA,Valor biológicamente improbable; se conserva la mujer y se imputa luego

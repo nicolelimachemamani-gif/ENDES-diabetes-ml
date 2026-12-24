@@ -1,0 +1,33 @@
+n,paso,descripcion,filas_antes,filas_despues,detalle,segundos
+1,A0 Crudos,2021: 3 zips del INEI (solo lectura),,,2021-Modulo1629.zip 476660ceb571; 2021-Modulo1640.zip ed0ce1ff2790; 760-Modulo1630.zip 3629f217fbe0,0.0
+2,A1 Lectura,2021: lectura de módulos como texto,,,"CSALUD01.csv, RECH0.csv, RECH23.csv, RECH1.csv",3.0
+3,A3 Filtro,2021: mujeres de 18 años a más (criterio de inclusión),34115.0,17481.0,,3.1
+4,A4 Objetivo,"2021: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17481.0,17459.0,,3.1
+5,A5 IMC,"2021: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 254,3.1
+6,A6 Unión,"2021: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17459.0,17459.0,sin duplicados ni registros sin emparejar,3.3
+7,A0 Crudos,2022: 3 zips del INEI (solo lectura),,,2022-Modulo1629.zip ad4442a0a272; 2022-Modulo1630.zip 35c2fe920c74; 2022-Modulo1640.zip 6b9a7364aa7f,3.3
+8,A1 Lectura,2022: lectura de módulos como texto,,,"CSALUD01.csv, RECH0.csv, RECH23.csv, RECH1.csv",6.7
+9,A2 Coma decimal,2022: 89127 valores con coma decimal convertidos a punto,,,,6.7
+10,A3 Filtro,2022: mujeres de 18 años a más (criterio de inclusión),34301.0,17300.0,,6.8
+11,A4 Objetivo,"2022: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17300.0,17284.0,,6.8
+12,A5 IMC,"2022: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 159,6.8
+13,A6 Unión,"2022: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17284.0,17284.0,sin duplicados ni registros sin emparejar,7.0
+14,A0 Crudos,2023: 3 zips del INEI (solo lectura),,,2023-Modulo1629.zip d3e20abc0576; 2023-Modulo1640.zip 6dc829a989bb; 910-Modulo1630.zip 73e906a8b5d8,7.0
+15,A1 Lectura,2023: lectura de módulos como texto,,,"CSALUD01_2023.csv, RECH0_2023.csv, RECH23_2023.csv, RECH1_2023.csv",10.9
+16,A3 Filtro,2023: mujeres de 18 años a más (criterio de inclusión),34536.0,17488.0,,11.0
+17,A4 Objetivo,"2023: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17488.0,17458.0,,11.0
+18,A5 IMC,"2023: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 169,11.0
+19,A6 Unión,"2023: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17458.0,17458.0,sin duplicados ni registros sin emparejar,11.2
+20,A0 Crudos,2024: 3 zips del INEI (solo lectura),,,2024-Modulo1629.zip a1cdbb77e543; 2024-Modulo1640.zip cccf3cdb6dd1; 968-Modulo1630.zip 6ffe7b0a2ecd,11.3
+21,A1 Lectura,2024: lectura de módulos como texto,,,"CSALUD01_2024.csv, RECH0_2024.csv, RECH23_2024.csv, RECH1_2024.csv",15.5
+22,A3 Filtro,2024: mujeres de 18 años a más (criterio de inclusión),34018.0,17235.0,,15.6
+23,A4 Objetivo,"2024: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17235.0,17218.0,,15.6
+24,A5 IMC,"2024: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 197,15.6
+25,A6 Unión,"2024: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",17218.0,17218.0,sin duplicados ni registros sin emparejar,15.8
+26,A0 Crudos,2025: 3 zips del INEI (solo lectura),,,1038-Modulo1630.zip 23679820c8a1; 2025-Modulo1629.zip a2ccb43f83e5; 2025-Modulo1640.zip c62cc20cfa1e,15.8
+27,A1 Lectura,2025: lectura de módulos como texto,,,"CSALUD01_2025.csv, RECH0_2025.csv, RECH23_2025.csv, RECH1_2025.csv",20.0
+28,A3 Filtro,2025: mujeres de 18 años a más (criterio de inclusión),33569.0,17002.0,,20.0
+29,A4 Objetivo,"2025: respuesta válida de diabetes y creación de DIABETES (1 = sí, 0 = no)",17002.0,16990.0,,20.0
+30,A5 IMC,"2025: 999,9 -> NA, cálculo del IMC y rango plausible 12-60",,,IMC faltante: 272,20.0
+31,A6 Unión,"2025: unión con RECH0, RECH23 (por HHID) y RECH1 (por HHID + número de persona)",16990.0,16990.0,sin duplicados ni registros sin emparejar,20.2
+32,A7 Integración,Unión de las cinco ediciones y selección de 17 columnas,,86409.0,datos/intermedios\base_2021_2025.csv; SHA-256 5c1840b0e2524279; diabetes: 3542,20.6

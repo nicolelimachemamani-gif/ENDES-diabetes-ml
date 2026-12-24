@@ -1,0 +1,19 @@
+{
+ "mejor": "CAT",
+ "dif_mejor_LR_prueba": 0.0073957722965958695,
+ "dif_ic": [
+  -0.007479751505251334,
+  0.02217211308040306
+ ],
+ "best_st": {
+  "LR": "ninguna",
+  "RF": "ninguna",
+  "XGB": "ninguna",
+  "LGBM": "ponderacion",
+  "CAT": "ponderacion"
+ },
+ "prev_train": 0.0409970055115946,
+ "prev_test": 0.04096748061566948,
+ "n_train": 69127,
+ "n_test": 17282
+}

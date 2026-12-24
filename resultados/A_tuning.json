@@ -1,0 +1,234 @@
+{
+ "best_params": {
+  "LR": {
+   "C": 10
+  },
+  "RF": {
+   "max_depth": 8,
+   "min_samples_leaf": 20
+  },
+  "XGB": {
+   "learning_rate": 0.03,
+   "max_depth": 3,
+   "n_estimators": 300
+  },
+  "LGBM": {
+   "learning_rate": 0.03,
+   "min_child_samples": 50,
+   "n_estimators": 300,
+   "num_leaves": 15
+  },
+  "CAT": {
+   "depth": 4,
+   "learning_rate": 0.03
+  }
+ },
+ "tuning": [
+  {
+   "modelo": "LR",
+   "params": {
+    "C": 0.01
+   },
+   "pr_auc": 0.1574442228153014,
+   "sd": 0.008902643600866803
+  },
+  {
+   "modelo": "LR",
+   "params": {
+    "C": 0.1
+   },
+   "pr_auc": 0.15925004448765756,
+   "sd": 0.008771317338909238
+  },
+  {
+   "modelo": "LR",
+   "params": {
+    "C": 1
+   },
+   "pr_auc": 0.1595022434157794,
+   "sd": 0.008749345260698246
+  },
+  {
+   "modelo": "LR",
+   "params": {
+    "C": 10
+   },
+   "pr_auc": 0.15953314346639907,
+   "sd": 0.008700910524160377
+  },
+  {
+   "modelo": "RF",
+   "params": {
+    "max_depth": 8,
+    "min_samples_leaf": 20
+   },
+   "pr_auc": 0.1832642127098579,
+   "sd": 0.0070404210335684855
+  },
+  {
+   "modelo": "RF",
+   "params": {
+    "max_depth": 8,
+    "min_samples_leaf": 50
+   },
+   "pr_auc": 0.18266980370482055,
+   "sd": 0.006618356184931865
+  },
+  {
+   "modelo": "RF",
+   "params": {
+    "max_depth": 12,
+    "min_samples_leaf": 20
+   },
+   "pr_auc": 0.18278951916871744,
+   "sd": 0.007375974592829027
+  },
+  {
+   "modelo": "RF",
+   "params": {
+    "max_depth": 12,
+    "min_samples_leaf": 50
+   },
+   "pr_auc": 0.18273258013453794,
+   "sd": 0.006912674329676479
+  },
+  {
+   "modelo": "RF",
+   "params": {
+    "max_depth": null,
+    "min_samples_leaf": 20
+   },
+   "pr_auc": 0.1822799898603731,
+   "sd": 0.007136186104403169
+  },
+  {
+   "modelo": "RF",
+   "params": {
+    "max_depth": null,
+    "min_samples_leaf": 50
+   },
+   "pr_auc": 0.18292888685567962,
+   "sd": 0.005803615370500338
+  },
+  {
+   "modelo": "XGB",
+   "params": {
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "n_estimators": 300
+   },
+   "pr_auc": 0.1840507486272135,
+   "sd": 0.008436790423007266
+  },
+  {
+   "modelo": "XGB",
+   "params": {
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "n_estimators": 600
+   },
+   "pr_auc": 0.18265834102019451,
+   "sd": 0.009811158199089811
+  },
+  {
+   "modelo": "XGB",
+   "params": {
+    "learning_rate": 0.03,
+    "max_depth": 5,
+    "n_estimators": 300
+   },
+   "pr_auc": 0.17945062068832796,
+   "sd": 0.009313717781109782
+  },
+  {
+   "modelo": "XGB",
+   "params": {
+    "learning_rate": 0.03,
+    "max_depth": 5,
+    "n_estimators": 600
+   },
+   "pr_auc": 0.17504015535825965,
+   "sd": 0.009611730504052663
+  },
+  {
+   "modelo": "LGBM",
+   "params": {
+    "learning_rate": 0.03,
+    "min_child_samples": 50,
+    "n_estimators": 300,
+    "num_leaves": 15
+   },
+   "pr_auc": 0.17891465596135298,
+   "sd": 0.009091714939609316
+  },
+  {
+   "modelo": "LGBM",
+   "params": {
+    "learning_rate": 0.03,
+    "min_child_samples": 50,
+    "n_estimators": 300,
+    "num_leaves": 31
+   },
+   "pr_auc": 0.17683311164358056,
+   "sd": 0.00788013449745098
+  },
+  {
+   "modelo": "LGBM",
+   "params": {
+    "learning_rate": 0.03,
+    "min_child_samples": 50,
+    "n_estimators": 600,
+    "num_leaves": 15
+   },
+   "pr_auc": 0.17604837127419382,
+   "sd": 0.009514427766461098
+  },
+  {
+   "modelo": "LGBM",
+   "params": {
+    "learning_rate": 0.03,
+    "min_child_samples": 50,
+    "n_estimators": 600,
+    "num_leaves": 31
+   },
+   "pr_auc": 0.1705171454764825,
+   "sd": 0.007792461641679911
+  },
+  {
+   "modelo": "CAT",
+   "params": {
+    "depth": 4,
+    "learning_rate": 0.03
+   },
+   "pr_auc": 0.18306587400828903,
+   "sd": 0.008641327395365623
+  },
+  {
+   "modelo": "CAT",
+   "params": {
+    "depth": 4,
+    "learning_rate": 0.1
+   },
+   "pr_auc": 0.17451293463386755,
+   "sd": 0.009304826869679723
+  },
+  {
+   "modelo": "CAT",
+   "params": {
+    "depth": 6,
+    "learning_rate": 0.03
+   },
+   "pr_auc": 0.1806897899711968,
+   "sd": 0.010098072035721602
+  },
+  {
+   "modelo": "CAT",
+   "params": {
+    "depth": 6,
+    "learning_rate": 0.1
+   },
+   "pr_auc": 0.16841649418999155,
+   "sd": 0.008927054420086311
+  }
+ ]
+}
