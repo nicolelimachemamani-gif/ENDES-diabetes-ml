@@ -19,7 +19,7 @@ método de evaluación. Exclusión: preprints sin revisión, blogs, tesis no pub
 
 Notas honestas:
 
-- El número de resultados de cada búsqueda no se registró en su momento, por eso no aparece.
+- El número de resultados de cada búsqueda no se registró en su momento, por eso no aparece (pendiente declarado: se anotará en las próximas búsquedas).
 - Las búsquedas 7 y 8 las hizo el asistente de IA (Claude) a pedido del estudiante; se declara en B8_declaracion_IA.md.
   La verificación en el navegador y su captura (B1_verificacion.png) las hace el estudiante durante el examen.
 - Todas las fuentes de la matriz tienen DOI, salvo la del INEI, que tiene URL oficial.

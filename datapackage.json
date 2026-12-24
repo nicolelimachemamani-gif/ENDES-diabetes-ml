@@ -1,0 +1,174 @@
+{
+  "name": "endes-diabetes-mujeres-2021-2025",
+  "version": "1.0.0",
+  "title": "Diabetes reportada en mujeres adultas del Perú, ENDES 2021-2025 (datos procesados)",
+  "description": "Una fila por mujer de 18 años a más entrevistada en la ENDES 2021-2025 (86 409 mujeres). Generado por src/A_integrar_crudos.py y src/B5_preparar_analizar.py desde los zips del INEI en datos/crudos/.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "INEI, Encuesta Demográfica y de Salud Familiar (ENDES) 2021-2025, módulos 1629, 1630 y 1640",
+      "path": "https://proyectos.inei.gob.pe/microdatos/"
+    }
+  ],
+  "homepage": "https://github.com/nicolelimachemamani-gif/ENDES-diabetes-ml",
+  "created": "2026-12-23",
+  "resources": [
+    {
+      "name": "datos-procesados",
+      "path": "evidencias/B5_datos_procesados.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "bytes": 8538466,
+      "hash": "md5:b7b03e628f4ee9de87fd3e969c340c81",
+      "schema": {
+        "fields": [
+          {
+            "name": "id_registro",
+            "type": "string",
+            "description": "Identificador único de la fila (año_hhid)"
+          },
+          {
+            "name": "hhid",
+            "type": "string",
+            "description": "Identificador del hogar sin espacios ni ceros a la izquierda"
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Edición de la ENDES",
+            "unit": "año"
+          },
+          {
+            "name": "diabetes",
+            "type": "integer",
+            "description": "Diagnóstico médico de diabetes o azúcar alta en la sangre (variable objetivo)"
+          },
+          {
+            "name": "edad",
+            "type": "number",
+            "description": "Edad en años cumplidos (se escribe con \".0\" en el CSV; valores enteros)",
+            "unit": "años"
+          },
+          {
+            "name": "imc",
+            "type": "number",
+            "description": "Índice de masa corporal = peso / talla²",
+            "unit": "kg/m²"
+          },
+          {
+            "name": "hipertension",
+            "type": "integer",
+            "description": "Diagnóstico médico de hipertensión reportado"
+          },
+          {
+            "name": "tabaco",
+            "type": "integer",
+            "description": "Fumó cigarrillos en los últimos 12 meses"
+          },
+          {
+            "name": "alcohol",
+            "type": "integer",
+            "description": "Consumió bebidas alcohólicas en los últimos 12 meses"
+          },
+          {
+            "name": "educacion",
+            "type": "integer",
+            "description": "Nivel educativo más alto alcanzado"
+          },
+          {
+            "name": "riqueza",
+            "type": "number",
+            "description": "Quintil del índice de riqueza del hogar (se escribe con \".0\" en el CSV; valores enteros)"
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Área de residencia"
+          },
+          {
+            "name": "region_natural",
+            "type": "string",
+            "description": "Región natural"
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de residencia"
+          },
+          {
+            "name": "altitud",
+            "type": "integer",
+            "description": "Altitud del conglomerado",
+            "unit": "m s. n. m."
+          },
+          {
+            "name": "factor_ponderacion",
+            "type": "number",
+            "description": "Factor de ponderación del cuestionario de salud (dividido entre 1 000 000)"
+          },
+          {
+            "name": "conglomerado",
+            "type": "integer",
+            "description": "Unidad primaria de muestreo"
+          },
+          {
+            "name": "estrato",
+            "type": "integer",
+            "description": "Estrato de muestreo"
+          },
+          {
+            "name": "f_hipertension_nosabe",
+            "type": "integer",
+            "description": "Marca: la fuente tenía código 8 en hipertensión"
+          },
+          {
+            "name": "f_tabaco_nosabe",
+            "type": "integer",
+            "description": "Marca: la fuente tenía código 8 en tabaco"
+          },
+          {
+            "name": "f_alcohol_nosabe",
+            "type": "integer",
+            "description": "Marca: la fuente tenía código 8 en alcohol"
+          },
+          {
+            "name": "f_factor_faltante",
+            "type": "integer",
+            "description": "Marca: factor de ponderación faltante"
+          },
+          {
+            "name": "f_imc_faltante",
+            "type": "integer",
+            "description": "Marca: IMC faltante"
+          },
+          {
+            "name": "f_atipico_edad",
+            "type": "integer",
+            "description": "Marca: edad atípica por MAD (umbral 2,5); no se borra"
+          },
+          {
+            "name": "f_atipico_imc",
+            "type": "integer",
+            "description": "Marca: IMC atípico por MAD (umbral 2,5); no se borra"
+          },
+          {
+            "name": "f_atipico_altitud",
+            "type": "integer",
+            "description": "Marca: altitud atípica por MAD (umbral 2,5); no se borra"
+          }
+        ],
+        "missingValues": [
+          "",
+          "NA"
+        ]
+      }
+    }
+  ]
+}

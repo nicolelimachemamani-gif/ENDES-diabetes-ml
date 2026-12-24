@@ -39,7 +39,7 @@ Los umbrales de 0,02 se fijaron en el proyecto de tesis, antes de ver los result
 | Interna | Elegir hiperparámetros, estrategia o umbral mirando la prueba | Todo se elige en el entrenamiento (VC o predicciones fuera de pliegue); la prueba se usa una sola vez |
 | Interna | Resultados que dependen del azar de la partición | Semilla fija (42), VC repetida 5 × 2 e intervalos bootstrap |
 | Externa | Generalizar fuera de la población estudiada | Solo mujeres de 18 años a más del Perú; no se generaliza a hombres ni a otros países |
-| Externa | Validez temporal: la prueba es de los mismos años que el entrenamiento | Declarada |
+| Externa | Validez temporal: la prueba es de los mismos años que el entrenamiento | Declarada como limitación; se validará con la ENDES 2026 cuando el INEI la publique (pendiente declarado) |
 | De constructo | La diabetes reportada no es la diabetes real (falta la no diagnosticada) | Declarada; los resultados se interpretan como riesgo de diabetes reportada |
 | De constructo | La exactitud engaña con 4,1 % de casos | Se usa PR-AUC como métrica principal, más ROC-AUC y Brier |
 | De conclusión | Pliegues de VC no independientes (inflan los falsos positivos de la prueba t) | Prueba t corregida de Nadeau y Bengio (2003) |
