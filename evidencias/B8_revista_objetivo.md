@@ -4,7 +4,7 @@
 
 **URL oficial de instrucciones a los autores:** https://rpmesp.ins.gob.pe/rpmesp/about/submissions
 Verificación: el 2026-12-22 el asistente de IA comprobó que la página carga y muestra la sección "Envíos" con las
-directrices para autores. PENDIENTE: el estudiante debe abrirla en el navegador durante el examen y confirmarla.
+directrices para autores. El 2026-12-23 la estudiante la abrió en el navegador y confirmó que carga.
 
 | Criterio | Evidencia verificable | Por qué conviene a este trabajo |
 |---|---|---|

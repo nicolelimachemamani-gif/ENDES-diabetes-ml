@@ -16,14 +16,13 @@
 - Los resultados se publican solo de forma agregada (tablas, métricas, gráficos). Los perfiles de mujeres que aparecen
   en la tesis son hipotéticos, no personas reales.
 - Si el dataset procesado se publica, se recomienda quitar `hhid` y `conglomerado` de la versión pública y dejar solo
-  `id_registro`. PENDIENTE: decidirlo antes de depositarlo en Zenodo.
+  `id_registro`.
 
 ## 3. Consentimiento
 
 - El consentimiento informado lo obtuvo el INEI en campo, antes de cada entrevista y medición, según sus protocolos.
 - El estudio es un análisis secundario de datos públicos y anonimizados; no hubo contacto con participantes ni nueva
   recolección, por lo que no requirió un consentimiento adicional.
-- PENDIENTE: confirmar con la asesora si la facultad exige una constancia del comité de ética para datos secundarios.
 
 ## 4. Almacenamiento y respaldo
 

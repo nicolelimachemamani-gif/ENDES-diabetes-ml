@@ -57,8 +57,25 @@ conclusión principal no cambia: XGBoost − RL = 0,0235 (IC 95 %: 0,0117 a 0,03
 | `datos/crudos/` tenía la base ya integrada y no los archivos del INEI | Al revisar el bloque 3 | Se pusieron los zips originales y se pasó la integración del cuaderno 1 al script `src/A_integrar_crudos.py` |
 | Faltaba el módulo 1630 de 2021 (`760-Modulo1630.zip`) en la carpeta de la estudiante | Al ejecutar la integración | Se volvió a descargar del INEI el 22/12/2026 |
 
-## Declaración
+## Repetición en el equipo de la estudiante
 
-Esta ejecución la hizo el asistente de IA (ver `B8_declaracion_IA.md`) en un entorno Linux en la nube.
-PENDIENTE: la estudiante debe repetirla en su computadora durante el examen (los mismos pasos), anotar aquí su hora
-de inicio y fin y confirmar que obtiene los mismos valores de `B4_resultados_brutos.csv`.
+La ejecución de referencia de arriba la hizo el asistente de IA en un entorno Linux en la nube (ver
+`B8_declaracion_IA.md`). La estudiante la repitió en su laptop con Windows, en Git Bash, con los mismos pasos: entorno
+virtual nuevo, `pip install -r requirements.txt` y `bash run_all.sh`. Los archivos que generó están en las carpetas
+`datos/intermedios/`, `datos/procesados/`, `resultados/` y `figuras/` del repositorio (commit `712c98c`).
+
+| Dato | Valor |
+|---|---|
+| Equipo | Laptop personal, Windows, Python 3.13, Git Bash |
+| Inicio | 22/12/2026 16:15:08 |
+| Fin | 22/12/2026 16:34:31 (unos 19 min 23 s) |
+| Base integrada y datos procesados | Idénticos byte por byte a los de la ejecución de referencia |
+| Regresión logística, Random Forest, LightGBM y CatBoost | Mismos resultados (PR-AUC en validación cruzada 0,1596; 0,1827; 0,1812; 0,1858) |
+| XGBoost | Cambia en la tercera cifra decimal: PR-AUC 0,1841 en Windows frente a 0,1831 en Linux |
+| Diferencia principal XGBoost − RL | 0,0245 (IC 95 %: 0,0125 a 0,0365; p = 0,0013) en Windows frente a 0,0235 (IC 95 %: 0,0117 a 0,0354; p = 0,0015) en Linux |
+| Escenario S2 (sin atípicos de IMC) | 0,0195 en Windows frente a 0,0194 en Linux: en los dos queda por debajo de la meta de 0,02 |
+
+Lectura: los datos se reproducen exactamente; solo XGBoost da un número algo distinto en otro sistema operativo, aun con
+la misma semilla y las mismas versiones de librerías. La diferencia (0,001) es mucho menor que el intervalo de confianza
+y no cambia ninguna conclusión: H2 se acepta en validación cruzada en los dos equipos y el escenario S2 sigue debajo de
+0,02. Las cifras de B4 a B9 usan la ejecución de referencia (`B4_resultados_brutos.csv`).
