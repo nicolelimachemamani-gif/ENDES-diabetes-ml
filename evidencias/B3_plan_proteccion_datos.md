@@ -30,7 +30,7 @@
 | Copia | Dónde | Contenido | Acceso |
 |---|---|---|---|
 | Principal | Google Drive de la estudiante, carpeta `Tesis_diabetes_ENDES/` | Zips originales del INEI, base integrada, notebooks | Solo la estudiante (y la asesora si se comparte) |
-| Repositorio | GitHub (repositorio del proyecto) | Código, zips originales del INEI (`datos/crudos/`), evidencias | Según la configuración del repositorio. PENDIENTE: anotar la URL |
+| Repositorio | GitHub (repositorio del proyecto) | Código, zips originales del INEI (`datos/crudos/`), evidencias | Según la configuración del repositorio. https://github.com/nicolelimachemamani-gif/ENDES-diabetes-ml |
 | Respaldo | Copia local en la laptop de la estudiante | Todo el proyecto | Solo la estudiante |
 
 - Los datos crudos no se editan nunca; su integridad se comprueba con el SHA-256 de `B3_hashes_crudos.txt`.

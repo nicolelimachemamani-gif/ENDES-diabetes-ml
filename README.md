@@ -1,3 +1,5 @@
+Repositorio: https://github.com/nicolelimachemamani-gif/ENDES-diabetes-ml
+
 # Modelos de Machine Learning para la predicción de diabetes reportada en mujeres adultas del Perú
 
 Trabajo de investigación (SIS233, Ingeniería de Sistemas, Universidad Nacional del Altiplano, Puno).
